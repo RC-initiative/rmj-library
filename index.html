@@ -117,13 +117,13 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    padding:88px 0 64px;
+    padding:88px 28px 64px;
     display:grid;
     grid-template-columns:1.15fr 0.85fr;
     gap:56px;
     align-items:center;
   }
-  @media(max-width:860px){ .hero{grid-template-columns:1fr; padding:56px 0 40px;} }
+  @media(max-width:860px){ .hero{grid-template-columns:1fr; padding:56px 20px 40px;} }
 
   .hero h1{
     font-size:clamp(34px, 5.2vw, 60px);
@@ -311,6 +311,7 @@
     text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;
   }
   .book-card .oneliner{font-size:13.5px; color:var(--ink-soft); line-height:1.55; flex:1; margin-bottom:16px;}
+  .book-card .by{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); letter-spacing:0.02em;}
   .book-card .card-foot{
     border-top:1px dashed var(--rule); padding-top:14px;
     display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -414,7 +415,7 @@
 
 <main id="top">
 
-  <section class="hero">
+  <section>
     <div class="wrap hero">
       <div>
         <span class="eyebrow">A Recreation Team Flagship · Pilot Edition</span>
@@ -609,18 +610,71 @@
 //    WhatsApp" tab; people message the RC team manually.)
 
 // 2) Add / edit / remove books here. That's it — the page rebuilds itself.
-//    status: "available" or "loan"
+//    status: "available" or "loan"   |   by: contributor name
+//    (optional) note: "a one-line blurb" shows on the card if you add one
 const BOOKS = [
-  { title: "The Midnight Library", author: "Matt Haig", genre: "Fiction", note: "For anyone who's ever wondered about the road not taken.", status: "available" },
-  { title: "Atomic Habits", author: "James Clear", genre: "Self-help", note: "The most-borrowed book on any office shelf, for good reason.", status: "loan" },
-  { title: "Sapiens", author: "Yuval Noah Harari", genre: "Non-fiction", note: "Makes the entire history of our species feel like one long lunch conversation.", status: "available" },
-  { title: "The Silent Patient", author: "Alex Michaelides", genre: "Thriller", note: "You will guess wrong. Everyone guesses wrong.", status: "available" },
-  { title: "Ikigai", author: "Héctor García", genre: "Non-fiction", note: "Short enough to finish before your next meeting.", status: "loan" },
-  { title: "Educated", author: "Tara Westover", genre: "Memoir", note: "A memoir that'll make your Monday feel manageable.", status: "available" },
-  { title: "Project Hail Mary", author: "Andy Weir", genre: "Sci-fi", note: "Equal parts science lecture and buddy comedy. Somehow works.", status: "available" },
-  { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", genre: "Non-fiction", note: "Explains why your last decision probably wasn't yours to make.", status: "available" },
-  { title: "The Alchemist", author: "Paulo Coelho", genre: "Fiction", note: "The one book everyone quotes and almost everyone actually loved.", status: "loan" },
-  { title: "Deep Work", author: "Cal Newport", genre: "Non-fiction", note: "Read this on the days your notifications win.", status: "available" },
+  { title: "Chameleon", author: "Mark Burnell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Lost Lake", author: "Phillip Margolin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Song of the Bird", author: "Anthony de Mello, S.J.", genre: "Self-Help", by: "Rakesh Sir", status: "available" },
+  { title: "Eton Crop", author: "Bill James", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Overload", author: "Arthur Hailey", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "Suspicious Death", author: "Dorothy Simpson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Truth", author: "Peter James", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Blue Widows", author: "Jon Land", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Art of Deception", author: "Ridley Pearson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Undercurrents", author: "Frances Fyfield", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "The Night She Died", author: "Dorothy Simpson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Rouge Male", author: "Geoffrey Household", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Kennedy's Brain", author: "Henning Mankell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Walkaway", author: "Scott Phillips", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Kill Artist", author: "Daniel Silva", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "61 Hours", author: "Lee Child", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Strip Jack", author: "Ian Rakin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Fifty Days", author: "Sarah Quigley", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "Murder in Memoriam", author: "Didier Daeninckx", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "Italian Shoes", author: "Henning Mankell", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "A Dry White Season", author: "Andre Brink", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "Lost", author: "Lucy Wadham", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Monster In the Book", author: "Ruth Rendell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Shadow Man", author: "John Katzenbach", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Only The Paranoid Survive", author: "Andrew S. Grove", genre: "Non-Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "The Whole Truth", author: "Nancy Pickard", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Witch Hunt", author: "Ian Rakin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Hours of the Virgin", author: "Loren D. Estleman", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Deadly Games", author: "Hilary Norman", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Caedmon's Song", author: "Peter Robinson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Kill Me", author: "Bill James", genre: "Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "A Rich Full Death", author: "Michael Dibdin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Manifest For Kids", author: "Roxie Nafousi", genre: "Self-Help", by: "Palavi Pawar", status: "available" },
+  { title: "Think Straight", author: "Darius foroux", genre: "Self-Help", by: "Palavi Pawar", status: "available" },
+  { title: "Good Vibes Good Life", author: "Vex King", genre: "Self-Help", by: "Palavi Pawar", status: "available" },
+  { title: "Digital Fortress", author: "Dan Brown", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Death's Own Door", author: "Andrew Taylor", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Basilica,Superb", author: "William D. Montalbano", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Water of Death", author: "Paul Johnston", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Johnny Mnemonic", author: "Terry Bisson", genre: "Science Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "The Affair", author: "Lee Child", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Angel of Darkness", author: "Caleb Carr", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "A Fine Night for Dying", author: "Jack Higgins", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Virgin Heat", author: "Laurence Shames", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Into the Web", author: "Thomas H. Cook", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "A Deeper Shade of Blue", author: "Paul Johnston", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Buenos Aires Quintet", author: "anuel Vázquez Montalbán", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Shaman Pass", author: "Stan Jones", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Collected Short Stories: Volume 3", author: "W. Somerset Maugham’s", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "A venom beneath the skin", author: "Marcos Villatoro", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Soul Circus", author: "George Pelecanos", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Bitter Medicine", author: "Sara Paretsky", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Mind Catcher", author: "John Darnton", genre: "Science Fiction", by: "Rakesh Sir", status: "available" },
+  { title: "The Psalm Killer", author: "Book by Chris Petit", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Carousel", author: "J. Robert Janes", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Brecht Collected Plays: 5", author: "Bertolt Brecht", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Testament", author: "David Morrell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Aquitaine Progression", author: "Robert Ludlum", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The Blue Wall", author: "Kenneth Abel", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "The courtship gift", author: "Julie Parsons", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Day of Reckoning", author: "Jack Higgins", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
+  { title: "Moghul Buffet", author: "Cheryl Benard", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
 ];
 
 /* ========================================================================= */
@@ -630,7 +684,7 @@ const genreChips = document.getElementById('genreChips');
 const searchInput = document.getElementById('searchInput');
 const statCount = document.getElementById('stat-count');
 
-statCount.textContent = BOOKS.length + "+";
+statCount.textContent = BOOKS.length;
 
 const genres = ["All", ...Array.from(new Set(BOOKS.map(b => b.genre)))];
 let activeGenre = "All";
@@ -641,10 +695,15 @@ function buildChips(){
     const chip = document.createElement('button');
     chip.className = 'chip' + (g === activeGenre ? ' active' : '');
     chip.textContent = g;
-    chip.addEventListener('click', () => { activeGenre = g; buildChips(); renderBooks(); });
+    chip.addEventListener('click', () => { activeGenre = g; visibleCount = PAGE_SIZE; buildChips(); renderBooks(); });
     genreChips.appendChild(chip);
   });
 }
+
+function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const PAGE_SIZE = 24;
+let visibleCount = PAGE_SIZE;
 
 function renderBooks(){
   const q = searchInput.value.trim().toLowerCase();
@@ -661,7 +720,7 @@ function renderBooks(){
     return;
   }
 
-  filtered.forEach((b, i) => {
+  filtered.slice(0, visibleCount).forEach((b, i) => {
     const card = document.createElement('div');
     card.className = 'book-card reveal in';
     const idxNum = String(BOOKS.indexOf(b) + 1).padStart(3, '0');
@@ -671,10 +730,10 @@ function renderBooks(){
         <span class="idx">NO. ${idxNum}</span>
         <span class="status-tag ${b.status === 'available' ? 'available' : 'loan'}">${b.status === 'available' ? 'Available' : 'On loan'}</span>
       </div>
-      <h4>${b.title}</h4>
-      <div class="author">${b.author}</div>
-      <div class="genre">${b.genre}</div>
-      <p class="oneliner">${b.note}</p>
+      <h4>${esc(b.title)}</h4>
+      <div class="author">${esc(b.author)}</div>
+      <div class="genre">${esc(b.genre)}</div>
+      <p class="oneliner">${b.note ? esc(b.note) + "<br>" : ""}<span class="by">Contributed by ${esc(b.by || "RC team")}</span></p>
       <div class="card-foot">
         <span class="ask-link">
           ${b.status === 'available' ? 'Ask RC team on WhatsApp →' : 'Join the queue →'}
@@ -683,9 +742,17 @@ function renderBooks(){
     `;
     bookGrid.appendChild(card);
   });
+
+  if(filtered.length > visibleCount){
+    const more = document.createElement('div');
+    more.style.cssText = 'grid-column:1/-1; text-align:center; margin-top:10px;';
+    more.innerHTML = `<button class="btn btn-ghost" id="moreBtn">Show more books (${filtered.length - visibleCount} left)</button>`;
+    bookGrid.appendChild(more);
+    more.querySelector('#moreBtn').addEventListener('click', () => { visibleCount += PAGE_SIZE; renderBooks(); });
+  }
 }
 
-searchInput.addEventListener('input', renderBooks);
+searchInput.addEventListener('input', () => { visibleCount = PAGE_SIZE; renderBooks(); });
 buildChips();
 renderBooks();
 
