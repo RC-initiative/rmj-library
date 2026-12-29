@@ -310,13 +310,13 @@
     font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--gold-deep,#8a6b26);
     text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;
   }
-  .book-card .oneliner{font-size:13.5px; color:var(--ink-soft); line-height:1.55; flex:1; margin-bottom:16px;}
-  .book-card .by{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); letter-spacing:0.02em;}
+  .book-card .oneliner{font-size:13.5px; color:var(--ink-soft); line-height:1.55; margin-bottom:16px;}
   .book-card .card-foot{
-    border-top:1px dashed var(--rule); padding-top:14px;
+    margin-top:auto; border-top:1px dashed var(--rule); padding-top:14px;
     display:flex; align-items:center; justify-content:space-between; gap:10px;
   }
   .ask-link{
+    background:none; border:none; padding:0; cursor:pointer;
     font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:600;
     text-decoration:none; color:var(--stamp);
     display:inline-flex; align-items:center; gap:6px;
@@ -382,6 +382,21 @@
   }
   footer p{font-size:12.5px; color:var(--ink-faint); margin:0; font-family:'IBM Plex Mono',monospace;}
 
+
+  /* ---------- INTEREST MODAL ---------- */
+  .modal{position:fixed; inset:0; z-index:100; background:rgba(42,36,32,0.55); display:flex; align-items:center; justify-content:center; padding:20px;}
+  .modal[hidden]{display:none;}
+  .modal-card{background:var(--card); border-radius:6px; max-width:420px; width:100%; padding:30px 28px 26px; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+  .modal-x{position:absolute; top:10px; right:14px; background:none; border:none; font-size:26px; line-height:1; color:var(--ink-faint); cursor:pointer;}
+  .modal-card h3{font-size:22px; margin:8px 0 4px;}
+  .modal-card .m-author{font-size:13px; color:var(--ink-faint); font-style:italic; margin:0 0 18px;}
+  .modal-card label{display:block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px;}
+  .modal-card input[type=text]{width:100%; padding:12px 14px; border:1px solid var(--rule); border-radius:3px; font:inherit; font-size:15px; color:var(--ink); background:#fff; margin-bottom:6px;}
+  .modal-card input.hp{position:absolute; left:-9999px; opacity:0; height:0;}
+  .modal-card .m-err{color:var(--stamp-deep); font-size:12.5px; min-height:18px; margin:0 0 8px;}
+  .modal-card .m-note{font-size:12px; color:var(--ink-faint); margin:14px 0 0;}
+  .modal-card .btn{width:100%; justify-content:center;}
+
   /* reveal animation */
   .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
   .reveal.in{opacity:1; transform:translateY(0);}
@@ -409,7 +424,7 @@
       <a href="#catalog">Catalog</a>
       <a href="#rules">Rules</a>
     </nav>
-    <a class="btn btn-primary nav-cta" href="#contact">Borrow a book</a>
+    <a class="btn btn-primary nav-cta" href="#catalog">Request a book</a>
   </div>
 </header>
 
@@ -461,7 +476,7 @@
         <div class="stat"><div class="num" id="stat-count">—</div><div class="lbl">Books on shelf</div></div>
         <div class="stat"><div class="num">2 wks</div><div class="lbl">Loan period</div></div>
         <div class="stat"><div class="num">2–3</div><div class="lbl">Months, pilot run</div></div>
-        <div class="stat"><div class="num">WA</div><div class="lbl">Request via WhatsApp</div></div>
+        <div class="stat"><div class="num">Online</div><div class="lbl">Request on this page</div></div>
       </div>
     </div>
   </div>
@@ -487,7 +502,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">How it works</span>
         <h2>Borrowing in <em>four steps.</em></h2>
-        <p>No app, no sign-up. Just a WhatsApp message to an RC team member.</p>
+        <p>No app, no sign-up. Just a quick request form.</p>
       </div>
       <div class="steps">
         <div class="step reveal">
@@ -497,18 +512,18 @@
         </div>
         <div class="step reveal">
           <div class="n">02 / PING US</div>
-          <h3>Message an RC team member</h3>
-          <p>Found something? Tap "Ask on WhatsApp" or message any RC team member directly with the title. First message holds the book.</p>
+          <h3>Send a request</h3>
+          <p>Found something? Tap "Request this book" and enter your name. First request holds the book.</p>
         </div>
         <div class="step reveal">
           <div class="n">03 / GET IT ISSUED</div>
           <h3>They'll hand it to you</h3>
-          <p>An RC team member issues the book to you directly from the shelf — it's not self-serve, so find any RC member on the floor.</p>
+          <p>An RC team member will get in touch and issue the book to you in person — it's not self-serve.</p>
         </div>
         <div class="step reveal">
           <div class="n">04 / RETURN</div>
           <h3>Bring it back in 2 weeks</h3>
-          <p>Return it to an RC team member. Need more time? Just say so on WhatsApp — one extension, no questions asked.</p>
+          <p>Return it to an RC team member. Need more time? Just tell the RC team — one extension, no questions asked.</p>
         </div>
       </div>
     </div>
@@ -519,7 +534,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">The shelf, as it stands</span>
         <h2>What's <em>on the shelf</em> right now.</h2>
-        <p>Search, filter, or just scroll. Green means it's free to take today; red means someone's got it — join the queue on WhatsApp.</p>
+        <p>Search, filter, or just scroll. Green means it's free to take today; red means someone's got it — you can still join the queue.</p>
       </div>
 
       <div class="catalog-controls reveal">
@@ -546,7 +561,7 @@
           <div class="rule-cell">
             <div class="rn">01</div>
             <h3>2-week loans</h3>
-            <p>Every book is yours for two weeks. Need longer? Message us on WhatsApp for a one-time extension.</p>
+            <p>Every book is yours for two weeks. Need longer? Ask the RC team for a one-time extension.</p>
           </div>
           <div class="rule-cell">
             <div class="rn">02</div>
@@ -580,12 +595,11 @@
 
   <section class="cta" id="contact">
     <div class="wrap">
-      <span class="eyebrow">Get in touch</span>
+      <span class="eyebrow">Request a book</span>
       <h2>Ready to <em>borrow something?</em></h2>
-      <p>Pick a book from the shelf above, message an RC team member on WhatsApp with the title, and they'll issue it to you directly. That's the whole process.</p>
+      <p>Pick a book from the shelf, tap Request, and enter your name. An RC team member will get in touch to hand it over. That's the whole process.</p>
       <div class="cta-btns">
-        <a href="#" class="btn btn-primary" style="pointer-events:none; cursor:default;">Message an RC team member on WhatsApp</a>
-        <a href="#catalog" class="btn btn-ghost">Back to the shelf</a>
+        <a href="#catalog" class="btn btn-primary">Browse the shelf →</a>
       </div>
     </div>
   </section>
@@ -599,6 +613,30 @@
   </div>
 </footer>
 
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button type="button" class="modal-x" id="mClose" aria-label="Close">&times;</button>
+    <div id="mStep1">
+      <span class="eyebrow" id="mEyebrow">Request this book</span>
+      <h3 id="mTitle"></h3>
+      <p class="m-author" id="mAuthor"></p>
+      <label for="mName">Your full name</label>
+      <input type="text" id="mName" maxlength="60" autocomplete="name" placeholder="First and last name">
+      <input type="text" id="mHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="m-err" id="mErr"></p>
+      <button type="button" class="btn btn-primary" id="mSubmit">Send request</button>
+      <p class="m-note">Your name is seen only by the RC team, to arrange the handover and keep track of who has which book.</p>
+    </div>
+    <div id="mStep2" hidden>
+      <span class="eyebrow">Request received</span>
+      <h3>Thank you!</h3>
+      <p id="mMsg"></p>
+      <button type="button" class="btn btn-primary" id="mDone">Done</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* =========================================================================
    RMJ LIBRARY — EDIT ZONE
@@ -606,79 +644,83 @@
    No other part of the file needs to change for day-to-day updates.
    ========================================================================= */
 
-// 1) (WhatsApp linking removed — the site just shows a "message us on
-//    WhatsApp" tab; people message the RC team manually.)
+// 1) Paste your Google Apps Script web-app URL (ends in /exec).
+//    It records every request in your sheet AND supplies the book list.
+//    If left empty, the built-in list below is shown and requests are switched off.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxa6ybB1mPrul2yxEGFvr2jRwnIovVhjNH0oCmx0q0vFv5FTKhCElW9dyxT8i0EcGQ/exec";
 
-// 2) Add / edit / remove books here. That's it — the page rebuilds itself.
-//    status: "available" or "loan"   |   by: contributor name
+// 2) BACKUP book list. Once SHEET_URL is set, the "Books" tab of your sheet
+//    is the master list — edit books there, not here. This list is only shown
+//    if the sheet can't be reached.
+//    status: "available" or "loan"
 //    (optional) note: "a one-line blurb" shows on the card if you add one
-const BOOKS = [
-  { title: "Chameleon", author: "Mark Burnell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Lost Lake", author: "Phillip Margolin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Song of the Bird", author: "Anthony de Mello, S.J.", genre: "Self-Help", by: "Rakesh Sir", status: "available" },
-  { title: "Eton Crop", author: "Bill James", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Overload", author: "Arthur Hailey", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "Suspicious Death", author: "Dorothy Simpson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Truth", author: "Peter James", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Blue Widows", author: "Jon Land", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Art of Deception", author: "Ridley Pearson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Undercurrents", author: "Frances Fyfield", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "The Night She Died", author: "Dorothy Simpson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Rouge Male", author: "Geoffrey Household", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Kennedy's Brain", author: "Henning Mankell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Walkaway", author: "Scott Phillips", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Kill Artist", author: "Daniel Silva", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "61 Hours", author: "Lee Child", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Strip Jack", author: "Ian Rakin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Fifty Days", author: "Sarah Quigley", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "Murder in Memoriam", author: "Didier Daeninckx", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "Italian Shoes", author: "Henning Mankell", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "A Dry White Season", author: "Andre Brink", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "Lost", author: "Lucy Wadham", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Monster In the Book", author: "Ruth Rendell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Shadow Man", author: "John Katzenbach", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Only The Paranoid Survive", author: "Andrew S. Grove", genre: "Non-Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "The Whole Truth", author: "Nancy Pickard", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Witch Hunt", author: "Ian Rakin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Hours of the Virgin", author: "Loren D. Estleman", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Deadly Games", author: "Hilary Norman", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Caedmon's Song", author: "Peter Robinson", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Kill Me", author: "Bill James", genre: "Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "A Rich Full Death", author: "Michael Dibdin", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Manifest For Kids", author: "Roxie Nafousi", genre: "Self-Help", by: "Palavi Pawar", status: "available" },
-  { title: "Think Straight", author: "Darius foroux", genre: "Self-Help", by: "Palavi Pawar", status: "available" },
-  { title: "Good Vibes Good Life", author: "Vex King", genre: "Self-Help", by: "Palavi Pawar", status: "available" },
-  { title: "Digital Fortress", author: "Dan Brown", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Death's Own Door", author: "Andrew Taylor", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Basilica,Superb", author: "William D. Montalbano", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Water of Death", author: "Paul Johnston", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Johnny Mnemonic", author: "Terry Bisson", genre: "Science Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "The Affair", author: "Lee Child", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Angel of Darkness", author: "Caleb Carr", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "A Fine Night for Dying", author: "Jack Higgins", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Virgin Heat", author: "Laurence Shames", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Into the Web", author: "Thomas H. Cook", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "A Deeper Shade of Blue", author: "Paul Johnston", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Buenos Aires Quintet", author: "anuel Vázquez Montalbán", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Shaman Pass", author: "Stan Jones", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Collected Short Stories: Volume 3", author: "W. Somerset Maugham’s", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "A venom beneath the skin", author: "Marcos Villatoro", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Soul Circus", author: "George Pelecanos", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Bitter Medicine", author: "Sara Paretsky", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Mind Catcher", author: "John Darnton", genre: "Science Fiction", by: "Rakesh Sir", status: "available" },
-  { title: "The Psalm Killer", author: "Book by Chris Petit", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Carousel", author: "J. Robert Janes", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Brecht Collected Plays: 5", author: "Bertolt Brecht", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Testament", author: "David Morrell", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Aquitaine Progression", author: "Robert Ludlum", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The Blue Wall", author: "Kenneth Abel", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "The courtship gift", author: "Julie Parsons", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Day of Reckoning", author: "Jack Higgins", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Moghul Buffet", author: "Cheryl Benard", genre: "Mystery / Thriller", by: "Rakesh Sir", status: "available" },
-  { title: "Ghost Stories from The Raj", author: "Ruskin Bond", genre: "Mystery / Thriller", by: "Tanay Chavan", status: "available" },
-  { title: "The 5 AM Club", author: "Robin Sharma", genre: "Self-Help", by: "Tanay Chavan", status: "available" },
-  { title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", genre: "Self-Help", by: "Tanay Chavan", status: "available" },
-  { title: "Nineteen Eighty-Four (1984)", author: "George Orwell", genre: "Fiction", by: "Tanay Chavan", status: "available" },
+let BOOKS = [
+  { title: "Chameleon", author: "Mark Burnell", genre: "Mystery / Thriller", status: "available" },
+  { title: "Lost Lake", author: "Phillip Margolin", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Song of the Bird", author: "Anthony de Mello, S.J.", genre: "Self-Help", status: "available" },
+  { title: "Eton Crop", author: "Bill James", genre: "Mystery / Thriller", status: "available" },
+  { title: "Overload", author: "Arthur Hailey", genre: "Fiction", status: "available" },
+  { title: "Suspicious Death", author: "Dorothy Simpson", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Truth", author: "Peter James", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Blue Widows", author: "Jon Land", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Art of Deception", author: "Ridley Pearson", genre: "Mystery / Thriller", status: "available" },
+  { title: "Undercurrents", author: "Frances Fyfield", genre: "Fiction", status: "available" },
+  { title: "The Night She Died", author: "Dorothy Simpson", genre: "Mystery / Thriller", status: "available" },
+  { title: "Rouge Male", author: "Geoffrey Household", genre: "Mystery / Thriller", status: "available" },
+  { title: "Kennedy's Brain", author: "Henning Mankell", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Walkaway", author: "Scott Phillips", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Kill Artist", author: "Daniel Silva", genre: "Mystery / Thriller", status: "available" },
+  { title: "61 Hours", author: "Lee Child", genre: "Mystery / Thriller", status: "available" },
+  { title: "Strip Jack", author: "Ian Rakin", genre: "Mystery / Thriller", status: "available" },
+  { title: "Fifty Days", author: "Sarah Quigley", genre: "Fiction", status: "available" },
+  { title: "Murder in Memoriam", author: "Didier Daeninckx", genre: "Fiction", status: "available" },
+  { title: "Italian Shoes", author: "Henning Mankell", genre: "Fiction", status: "available" },
+  { title: "A Dry White Season", author: "Andre Brink", genre: "Fiction", status: "available" },
+  { title: "Lost", author: "Lucy Wadham", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Monster In the Book", author: "Ruth Rendell", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Shadow Man", author: "John Katzenbach", genre: "Mystery / Thriller", status: "available" },
+  { title: "Only The Paranoid Survive", author: "Andrew S. Grove", genre: "Non-Fiction", status: "available" },
+  { title: "The Whole Truth", author: "Nancy Pickard", genre: "Mystery / Thriller", status: "available" },
+  { title: "Witch Hunt", author: "Ian Rakin", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Hours of the Virgin", author: "Loren D. Estleman", genre: "Mystery / Thriller", status: "available" },
+  { title: "Deadly Games", author: "Hilary Norman", genre: "Mystery / Thriller", status: "available" },
+  { title: "Caedmon's Song", author: "Peter Robinson", genre: "Mystery / Thriller", status: "available" },
+  { title: "Kill Me", author: "Bill James", genre: "Fiction", status: "available" },
+  { title: "A Rich Full Death", author: "Michael Dibdin", genre: "Mystery / Thriller", status: "available" },
+  { title: "Manifest For Kids", author: "Roxie Nafousi", genre: "Self-Help", status: "available" },
+  { title: "Think Straight", author: "Darius foroux", genre: "Self-Help", status: "available" },
+  { title: "Good Vibes Good Life", author: "Vex King", genre: "Self-Help", status: "available" },
+  { title: "Digital Fortress", author: "Dan Brown", genre: "Mystery / Thriller", status: "available" },
+  { title: "Death's Own Door", author: "Andrew Taylor", genre: "Mystery / Thriller", status: "available" },
+  { title: "Basilica,Superb", author: "William D. Montalbano", genre: "Mystery / Thriller", status: "available" },
+  { title: "Water of Death", author: "Paul Johnston", genre: "Mystery / Thriller", status: "available" },
+  { title: "Johnny Mnemonic", author: "Terry Bisson", genre: "Science Fiction", status: "available" },
+  { title: "The Affair", author: "Lee Child", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Angel of Darkness", author: "Caleb Carr", genre: "Mystery / Thriller", status: "available" },
+  { title: "A Fine Night for Dying", author: "Jack Higgins", genre: "Mystery / Thriller", status: "available" },
+  { title: "Virgin Heat", author: "Laurence Shames", genre: "Mystery / Thriller", status: "available" },
+  { title: "Into the Web", author: "Thomas H. Cook", genre: "Mystery / Thriller", status: "available" },
+  { title: "A Deeper Shade of Blue", author: "Paul Johnston", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Buenos Aires Quintet", author: "anuel Vázquez Montalbán", genre: "Mystery / Thriller", status: "available" },
+  { title: "Shaman Pass", author: "Stan Jones", genre: "Mystery / Thriller", status: "available" },
+  { title: "Collected Short Stories: Volume 3", author: "W. Somerset Maugham’s", genre: "Mystery / Thriller", status: "available" },
+  { title: "A venom beneath the skin", author: "Marcos Villatoro", genre: "Mystery / Thriller", status: "available" },
+  { title: "Soul Circus", author: "George Pelecanos", genre: "Mystery / Thriller", status: "available" },
+  { title: "Bitter Medicine", author: "Sara Paretsky", genre: "Mystery / Thriller", status: "available" },
+  { title: "Mind Catcher", author: "John Darnton", genre: "Science Fiction", status: "available" },
+  { title: "The Psalm Killer", author: "Book by Chris Petit", genre: "Mystery / Thriller", status: "available" },
+  { title: "Carousel", author: "J. Robert Janes", genre: "Mystery / Thriller", status: "available" },
+  { title: "Brecht Collected Plays: 5", author: "Bertolt Brecht", genre: "Mystery / Thriller", status: "available" },
+  { title: "Testament", author: "David Morrell", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Aquitaine Progression", author: "Robert Ludlum", genre: "Mystery / Thriller", status: "available" },
+  { title: "The Blue Wall", author: "Kenneth Abel", genre: "Mystery / Thriller", status: "available" },
+  { title: "The courtship gift", author: "Julie Parsons", genre: "Mystery / Thriller", status: "available" },
+  { title: "Day of Reckoning", author: "Jack Higgins", genre: "Mystery / Thriller", status: "available" },
+  { title: "Moghul Buffet", author: "Cheryl Benard", genre: "Mystery / Thriller", status: "available" },
+  { title: "Ghost Stories from The Raj", author: "Ruskin Bond", genre: "Mystery / Thriller", status: "available" },
+  { title: "The 5 AM Club", author: "Robin Sharma", genre: "Self-Help", status: "available" },
+  { title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", genre: "Self-Help", status: "available" },
+  { title: "Nineteen Eighty-Four (1984)", author: "George Orwell", genre: "Fiction", status: "available" },
 ];
 
 /* ========================================================================= */
@@ -688,9 +730,7 @@ const genreChips = document.getElementById('genreChips');
 const searchInput = document.getElementById('searchInput');
 const statCount = document.getElementById('stat-count');
 
-statCount.textContent = BOOKS.length;
-
-const genres = ["All", ...Array.from(new Set(BOOKS.map(b => b.genre)))];
+let genres = ["All"];
 let activeGenre = "All";
 
 function buildChips(){
@@ -737,11 +777,11 @@ function renderBooks(){
       <h4>${esc(b.title)}</h4>
       <div class="author">${esc(b.author)}</div>
       <div class="genre">${esc(b.genre)}</div>
-      <p class="oneliner">${b.note ? esc(b.note) + "<br>" : ""}<span class="by">Contributed by ${esc(b.by || "RC team")}</span></p>
+      ${b.note ? `<p class="oneliner">${esc(b.note)}</p>` : ""}
       <div class="card-foot">
-        <span class="ask-link">
-          ${b.status === 'available' ? 'Ask RC team on WhatsApp →' : 'Join the queue →'}
-        </span>
+        <button type="button" class="ask-link" data-idx="${BOOKS.indexOf(b)}">
+          ${b.status === 'available' ? 'Request this book →' : 'Join the queue →'}
+        </button>
       </div>
     `;
     bookGrid.appendChild(card);
@@ -756,9 +796,98 @@ function renderBooks(){
   }
 }
 
+
+// Request flow
+const modal = document.getElementById('modal');
+const mName = document.getElementById('mName');
+const mErr = document.getElementById('mErr');
+const mSubmit = document.getElementById('mSubmit');
+let current = null;
+
+function openModal(book){
+  current = book;
+  document.getElementById('mEyebrow').textContent = book.status === 'available' ? 'Request this book' : 'Join the queue';
+  document.getElementById('mTitle').textContent = book.title;
+  document.getElementById('mAuthor').textContent = book.author;
+  mName.value = ""; mErr.textContent = "";
+  mSubmit.disabled = false; mSubmit.textContent = "Send request";
+  document.getElementById('mStep1').hidden = false;
+  document.getElementById('mStep2').hidden = true;
+  modal.hidden = false;
+  setTimeout(() => mName.focus(), 50);
+}
+function closeModal(){ modal.hidden = true; }
+
+bookGrid.addEventListener('click', e => {
+  const btn = e.target.closest('.ask-link');
+  if(btn) openModal(BOOKS[Number(btn.dataset.idx)]);
+});
+document.getElementById('mClose').addEventListener('click', closeModal);
+document.getElementById('mDone').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+mName.addEventListener('keydown', e => { if(e.key === 'Enter') mSubmit.click(); });
+
+mSubmit.addEventListener('click', async () => {
+  const name = mName.value.trim().replace(/\s+/g, ' ');
+  if(name.length < 2){ mErr.textContent = "Please enter your full name."; return; }
+  if(!SHEET_URL){ mErr.textContent = "Requests aren't switched on yet — please ask an RC team member."; return; }
+  mErr.textContent = ""; mSubmit.disabled = true; mSubmit.textContent = "Sending…";
+
+  if(!document.getElementById('mHp').value){   // hidden spam trap
+    try{
+      await Promise.race([
+        fetch(SHEET_URL, {
+          method: "POST", mode: "no-cors",
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify({ name, title: current.title, author: current.author, genre: current.genre })
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))
+      ]);
+    }catch(err){
+      mErr.textContent = "Couldn't send your request. Please try again, or ask an RC team member.";
+      mSubmit.disabled = false; mSubmit.textContent = "Send request";
+      return;
+    }
+  }
+
+  document.getElementById('mMsg').textContent = current.status === 'available'
+    ? `Thanks, ${name}. An RC team member will get in touch to hand over "${current.title}".`
+    : `Thanks, ${name}. "${current.title}" is on loan right now — you're in the queue, and the RC team will let you know when it's back.`;
+  document.getElementById('mStep1').hidden = true;
+  document.getElementById('mStep2').hidden = false;
+});
+
+// Load the live book list (and status) from the sheet, fall back to the built-in list
+async function loadShelf(){
+  if(!SHEET_URL) return;
+  bookGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Loading the shelf…</div>';
+  try{
+    const res = await Promise.race([
+      fetch(SHEET_URL + "?action=books"),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 8000))
+    ]);
+    const data = await res.json();
+    if(Array.isArray(data) && data.length){
+      BOOKS = data.filter(b => b && b.title).map(b => ({
+        title: String(b.title), author: String(b.author || ""), genre: String(b.genre || "Other"),
+        status: b.status === 'loan' ? 'loan' : 'available', note: b.note ? String(b.note) : ""
+      }));
+    }
+  }catch(err){ /* keep the built-in list */ }
+}
+
+function setupShelf(){
+  statCount.textContent = BOOKS.length;
+  genres = ["All", ...Array.from(new Set(BOOKS.map(b => b.genre)))];
+  activeGenre = "All";
+  visibleCount = PAGE_SIZE;
+  buildChips();
+  renderBooks();
+}
+
 searchInput.addEventListener('input', () => { visibleCount = PAGE_SIZE; renderBooks(); });
-buildChips();
-renderBooks();
+(async () => { await loadShelf(); setupShelf(); })();
 
 // scroll reveal
 const revealEls = document.querySelectorAll('.reveal');
