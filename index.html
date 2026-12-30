@@ -509,16 +509,6 @@
   .ny-note li{display:flex; gap:11px; align-items:flex-start; font-size:14.5px; line-height:1.5; color:var(--ink); padding:7px 0; border-bottom:1px dotted var(--rule);}
   .ny-note li:last-child{border-bottom:none;}
   .ny-note li::before{content:""; flex-shrink:0; width:14px; height:14px; margin-top:3px; border:1.5px solid var(--ink-soft); border-radius:2px;}
-  .ny-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px;}
-  .ny-card{
-    text-align:left; font:inherit; cursor:pointer;
-    background:var(--paper); border:1px solid var(--rule); border-radius:4px;
-    padding:18px 16px 16px; transition:transform .18s, border-color .18s, box-shadow .18s;
-  }
-  .ny-card:hover{transform:translateY(-3px); border-color:var(--stamp); box-shadow:var(--shadow);}
-  .ny-card .ny-n{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--stamp); font-weight:600; letter-spacing:.06em;}
-  .ny-card .ny-t{display:block; font-family:'Fraunces',serif; font-size:19px; font-weight:600; color:var(--ink); margin:8px 0 6px;}
-  .ny-card .ny-g{display:block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint);}
   .ny-foot{margin:22px 0 0; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-faint); letter-spacing:.02em;}
 </style>
 
@@ -534,7 +524,7 @@
           <p class="ny-lead">Every January we make the same promises: hit the gym, sleep earlier, learn something new.</p>
           <p>Somewhere on that list, almost everyone writes "read more". And by February, the book is still sitting on the nightstand, untouched.</p>
           <p>This year, let's make that one easy. The RMJ Library puts a shelf of books right here on our floor, so there's nothing to buy, nothing to wait for, and no "I don't know what to read". Take two weeks per book, read a few pages on the commute or over lunch, and swap the late-night scroll for a chapter.</p>
-          <p>Loans run two weeks, one book at a time, so that's up to 26 books in a year. Pick the mood you're in below and we'll take you straight to that part of the shelf.</p>
+          <p>Loans run two weeks, one book at a time, so that's up to 26 books in a year.</p>
         </div>
         <div class="ny-note" aria-label="Reading resolution checklist">
           <div class="ny-note-t">My 2027 reading resolution</div>
@@ -546,34 +536,11 @@
           </ul>
         </div>
       </div>
-      <div class="ny-grid">
-        <button type="button" class="ny-card" onclick="nyPick('Self-Help')"><span class="ny-n">01</span><span class="ny-t">Level up</span><span class="ny-g">Self-Help</span></button>
-        <button type="button" class="ny-card" onclick="nyPick('Fiction')"><span class="ny-n">02</span><span class="ny-t">Escape for a bit</span><span class="ny-g">Fiction</span></button>
-        <button type="button" class="ny-card" onclick="nyPick('Non-Fiction')"><span class="ny-n">03</span><span class="ny-t">Get curious</span><span class="ny-g">Non-Fiction</span></button>
-        <button type="button" class="ny-card" onclick="nyPick('Mystery / Thriller')"><span class="ny-n">04</span><span class="ny-t">Edge of the seat</span><span class="ny-g">Mystery / Thriller</span></button>
-        <button type="button" class="ny-card" onclick="nyPick('Science Fiction')"><span class="ny-n">05</span><span class="ny-t">Out of this world</span><span class="ny-g">Science Fiction</span></button>
-      </div>
       <p class="ny-foot">ONE BOOK AT A TIME · TWO WEEKS EACH · REQUESTED ONLINE, ISSUED BY AN RC TEAM MEMBER</p>
     </div>
   </div>
 </section>
 
-<script>
-  // Jumps to the shelf with that genre selected (uses the page's own filter)
-  function nyPick(genre){
-    try{
-      if (typeof genres !== 'undefined' && genres.indexOf(genre) > -1){
-        activeGenre = genre;
-        visibleCount = PAGE_SIZE;
-        document.getElementById('searchInput').value = '';
-        buildChips();
-        renderBooks();
-      }
-    }catch(e){}
-    var shelf = document.getElementById('catalog');
-    if (shelf) shelf.scrollIntoView({behavior:'smooth'});
-  }
-</script>
 <!-- ===== END NEW YEAR SECTION ===== -->
 
   <section class="about" id="about">
